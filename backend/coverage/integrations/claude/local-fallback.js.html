@@ -1,0 +1,628 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for integrations/claude/local-fallback.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">integrations/claude</a> local-fallback.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">99.44% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>180/181</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">78.57% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>22/28</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">38.09% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>16/42</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">99.44% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>180/181</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Simulador local del Diario con IA (AI_MODE=offline).
+// No entiende el texto como un modelo real: detecta temas por palabras clave y
+// elige, entre varias respuestas del tema, una que no se haya dicho ya en la
+// conversación, para no repetirse.
+&nbsp;
+/** Minúsculas y sin tildes, para que "estrés" y "estres" coincidan. */
+function normalize(text) {
+  return String(text <span class="branch-0 cbranch-no" title="branch not covered" >|| '')</span>
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+&nbsp;
+// El orden importa: gana el primer tema que coincide. La crisis va siempre primero.
+const TOPICS = [
+  {
+    id: 'crisis',
+    pattern: /(suicid|matarme|quitarme la vida|no quiero vivir|quiero morir|me quiero morir|hacerme dano|lastimarme|cortarme|no vale la pena vivir|desaparecer para siempre)/,
+    replies: [
+      (n) =&gt; `${n}, gracias por confiarme algo tan difícil. Lo que sientes importa, y no tienes que cargarlo en soledad. Te pido que hables ahora mismo con alguien de confianza o con una línea de apoyo: en Colombia puedes llamar a la Línea 192 (opción 4, salud mental); en México, a la Línea de la Vida (800 911 2000); en España, al 024. Si estás en peligro inmediato, llama al 123, 911 o 112. Puedes también pedir apoyo a un psicólogo desde Emowave. Sigo aquí contigo: ¿hay alguien cerca a quien puedas escribirle en este momento?`,
+    ],
+  },
+  {
+    id: 'despedida',
+    pattern: /^(adios|chao|chau|hasta luego|hasta manana|bye|nos vemos|me voy)\b/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Gracias por darte este rato, ${n}. Que el resto del día te trate con calma. Aquí estará tu diario cuando quieras volver 🌿`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Cuídate mucho, ${n}. Lo que escribiste hoy ya es un paso para entenderte mejor. Vuelve cuando lo necesites.`,</span>
+    ],
+  },
+  {
+    id: 'gracias',
+    pattern: /^(gracias|muchas gracias|mil gracias|graciass|ok gracias|vale gracias)\b/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Con gusto, ${n}. Me alegra que este espacio te sirva. ¿Quieres seguir contándome algo más o lo dejamos aquí por hoy?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Gracias a ti por abrirte, ${n}. ¿Hay algo más que te esté rondando la cabeza?`,</span>
+    ],
+  },
+  {
+    id: 'saludo',
+    pattern: /^(hola+|buenas|buen dia|buenos dias|buenas tardes|buenas noches|que tal|hey)\b/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n, ctx) =&gt; ctx.lastMood</span>
+<span class="cstat-no" title="statement not covered" >        ? `¡Hola, ${n}! Veo en tu diario que últimamente has registrado ${ctx.lastMood}. ¿Cómo te sientes hoy con eso?`</span>
+        : `¡Hola, ${n}! Este es tu espacio para escribir sin filtros. ¿Cómo ha estado tu día?`,
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Hola de nuevo, ${n}. Aquí sigo. ¿Qué te gustaría contarme ahora?`,</span>
+    ],
+  },
+  {
+    id: 'concentracion',
+    pattern: /(concentr|enfoc|distraig|distrai|disperso|dispersa|la mente en blanco|no rindo|procrastin|no avanzo)/,
+    replies: [
+      (n) =&gt; `Qué frustrante es querer avanzar y que la cabeza no acompañe, ${n}. Muchas veces no es falta de voluntad: la mente se dispersa cuando está cansada o cargando preocupaciones. ¿Sientes que hay algo rondándote mientras intentas concentrarte, o es más bien agotamiento?`,
+      (n) =&gt; `Algo que suele ayudar, ${n}, es achicar la meta: elige una sola tarea, pon un temporizador de 15 minutos y deja el celular en otra habitación. Al terminar, date 5 minutos de pausa de verdad. ¿Qué es lo que tienes pendiente y te está costando empezar?`,
+      (n) =&gt; `A veces la falta de concentración es una señal de que el cuerpo pide algo: dormir mejor, comer, moverte un poco o desahogarte. ¿Cómo has dormido estos últimos días, ${n}?`,
+    ],
+  },
+  {
+    id: 'academico',
+    pattern: /(examen|parcial|tarea|trabajo final|universidad|clase|notas|semestre|estudiar|estudio|entrega|profe|jefe|trabajo)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Suena a que las responsabilidades te están pesando, ${n}. Cuando todo parece urgente, ayuda escribir la lista completa y elegir solo una cosa para hoy. ¿Qué es lo que más te preocupa de todo lo que tienes encima?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Es normal sentir presión con eso, ${n}, y no dice nada malo de ti. ¿Qué parte depende de ti y cuál no? A veces separar eso quita bastante peso.`,</span>
+    ],
+  },
+  {
+    id: 'sueno',
+    pattern: /(no puedo dormir|no duermo|insomnio|dormi mal|duermo mal|desvel|no he dormido)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Dormir mal lo vuelve todo más cuesta arriba, ${n}. Esta noche puedes probar algo sencillo: deja las pantallas media hora antes y escribe en un papel lo que te da vueltas, para que no se quede en la cabeza. ¿Hay algo que te quite el sueño últimamente?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `El cansancio de no dormir también afecta el ánimo y la paciencia, así que sé amable contigo hoy, ${n}. ¿Te pasa desde hace mucho o es algo de estos días?`,</span>
+    ],
+  },
+  {
+    id: 'tristeza',
+    pattern: /(triste|tristeza|llor|bajon|deprim|vacio|desanim|me siento sol|estoy sol|soledad|nadie me|no estoy bien|no me siento bien|\bmal\b|fatal|horrible)/,
+    replies: [
+      (n) =&gt; `Siento que estés pasando por esto, ${n}. Está bien no estar bien, y no necesitas tener una explicación para sentirte así. ¿Quieres contarme qué ha pasado, o prefieres solo desahogarte un rato?`,
+      (n) =&gt; `Gracias por decírmelo, ${n}. Cuando todo pesa, incluso escribir cuesta, así que ya hiciste algo. ¿Desde cuándo te sientes así?`,
+      (n) =&gt; `Te leo, ${n}. Si te ayuda, piensa en algo pequeño que podrías hacer hoy por ti: un vaso de agua, salir un rato a caminar o escribirle a alguien que quieras. ¿Hay alguna persona con la que puedas hablar de esto?`,
+    ],
+  },
+  {
+    id: 'ansiedad',
+    pattern: /(ansie|nervios|estres|estresad|preocup|miedo|presion|asustad|angusti|panico|abrumad)/,
+    replies: [
+      (n) =&gt; `Noto mucha inquietud en lo que escribes, ${n}. Antes de seguir, prueba esto: inhala por 4 segundos, sostén 4 y exhala lento por 6. Repítelo tres veces. Cuando puedas, cuéntame qué es lo que más te preocupa.`,
+      (n) =&gt; `Cuando la ansiedad sube, la mente salta al peor escenario. Vamos a lo concreto, ${n}: ¿qué es lo que está pasando ahora mismo y qué es lo que temes que pase?`,
+      (n) =&gt; `Un truco para bajar el ritmo, ${n}: nombra 5 cosas que ves, 4 que puedes tocar y 3 que escuchas. Ayuda a volver al presente. ¿Cómo te sientes después de intentarlo?`,
+    ],
+  },
+  {
+    id: 'cansancio',
+    pattern: /(cansad|agotad|sin energia|exhaust|fatiga|sin ganas|no tengo ganas|quemad)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Suena a que llevas un buen tiempo dando mucho, ${n}. Descansar no es perder el tiempo, es parte de cuidarte. ¿Hay algo que puedas soltar o dejar para mañana?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `El cansancio a veces es del cuerpo y a veces es emocional, ${n}. ¿Cuál dirías que pesa más en ti ahora?`,</span>
+    ],
+  },
+  {
+    id: 'enojo',
+    pattern: /(enoj|rabia|\bira\b|furi|molest|bronca|injust|odio|harto|harta)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `El enojo es válido, ${n}: suele aparecer cuando algo importante para ti no se respetó. ¿Qué fue lo que pasó?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Está bien sacarlo aquí, ${n}. Escribir lo que te molesta, sin filtros, ayuda a bajarle intensidad. ¿Qué te gustaría que hubiera sido diferente?`,</span>
+    ],
+  },
+  {
+    id: 'relaciones',
+    pattern: /(pareja|novi|\bex\b|familia|mama|papa|herman|amig|discut|pelea|peleamos|terminamos|me termino)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Las situaciones con las personas que nos importan suelen doler más, ${n}. ¿Qué pasó y cómo te dejó?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Te escucho, ${n}. ¿Cómo te gustaría que quedaran las cosas con esa persona?`,</span>
+    ],
+  },
+  {
+    id: 'alegria',
+    pattern: /(feliz|content|alegr|emocionad|me fue bien|estoy bien|muy bien|genial|excelente|orgullos|logre)/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `¡Qué bueno leer eso, ${n}! Vale la pena detenerse a notar los días buenos. ¿Qué fue lo que más sumó hoy?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Me alegra mucho, ${n}. Guardar estos momentos en tu diario ayuda a recordarlos en días más grises. ¿Quieres contarme un poco más?`,</span>
+    ],
+  },
+  {
+    id: 'no-se',
+    pattern: /^(no se|no sabria|ni idea|no lo se|no se que decir|no se que siento|nose|no sabria decir|no estoy segur)/,
+    replies: [
+      (n) =&gt; `Está bien no tenerlo claro, ${n}; a veces es lo más honesto. Probemos con algo más simple: si tu ánimo de hoy fuera un clima, ¿sería soleado, nublado, lluvioso o tormenta?`,
+      (n) =&gt; `No tienes que saberlo todo ahora, ${n}. ¿Se parece más a cansancio, preocupación, tristeza o desánimo? Elige lo que más se acerque, aunque no sea exacto.`,
+      (n) =&gt; `Sin presión, ${n}. Puedes empezar por algo concreto: cuéntame qué hiciste hoy y vamos viendo desde ahí.`,
+    ],
+  },
+  {
+    id: 'corto',
+    pattern: /^(si|no|ok|vale|bueno|aja|mmm+|tal vez|puede ser|creo que si|creo que no|mas o menos)$/,
+    replies: [
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Entiendo, ${n}. Si quieres, cuéntame un poco más; aquí no hay prisa.`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Vale. ¿Qué es lo que más te ronda la cabeza en este momento, ${n}?`,</span>
+<span class="fstat-no" title="function not covered" >      (n) =&gt; `Gracias por responder, ${n}. Si prefieres, también podemos hacer una pausa de respiración juntos. ¿Te gustaría?`,</span>
+    ],
+  },
+];
+&nbsp;
+const GENERIC = [
+<span class="fstat-no" title="function not covered" >  (n) =&gt; `Gracias por contármelo, ${n}. ¿Cómo te hace sentir eso?`,</span>
+<span class="fstat-no" title="function not covered" >  (n) =&gt; `Te leo, ${n}. ¿Qué es lo que más te pesa de esa situación?`,</span>
+<span class="fstat-no" title="function not covered" >  (n) =&gt; `Entiendo. ¿Desde cuándo te pasa esto, ${n}?`,</span>
+<span class="fstat-no" title="function not covered" >  (n) =&gt; `Eso suena importante para ti, ${n}. ¿Qué te gustaría que pasara?`,</span>
+<span class="fstat-no" title="function not covered" >  (n) =&gt; `Sigue, ${n}, te estoy leyendo. ¿Qué más hay detrás de eso?`,</span>
+];
+&nbsp;
+/**
+ * Elige la primera respuesta de la lista que no se haya dicho ya en el historial.
+ * Si ya se usaron todas, rota según cuántas veces habló el asistente.
+ */
+function pickUnused(candidates, said, name, ctx) {
+  const texts = candidates.map((fn) =&gt; fn(name, ctx));
+  const fresh = texts.find((t) =&gt; !said.has(t));
+  return fresh <span class="branch-0 cbranch-no" title="branch not covered" >|| texts[said.size % texts.length];</span>
+}
+&nbsp;
+function buildLocalReply(message, history = [], systemPrompt = '') {
+  const text = normalize(message);
+&nbsp;
+  const nameMatch = String(systemPrompt).match(/- nombre:\s*([^\n]+)/);
+  const name = nameMatch ? nameMatch[1].trim() <span class="branch-0 cbranch-no" title="branch not covered" >: 'tú';</span>
+  const moodMatch = String(systemPrompt).match(/Emoción:\s*([^\s|]+)/);
+  const ctx = { lastMood: moodMatch <span class="branch-0 cbranch-no" title="branch not covered" >? moodMatch[1].toLowerCase() </span>: null };
+&nbsp;
+  const said = new Set(
+    (Array.isArray(history) ? history <span class="branch-0 cbranch-no" title="branch not covered" >: [])</span>
+      .filter((m) =&gt; m &amp;&amp; m.role === 'assistant')
+      .map((m) =&gt; String(m.content))
+  );
+&nbsp;
+  const topic = TOPICS.find((t) =&gt; t.pattern.test(text));
+  return pickUnused(topic ? topic.replies <span class="branch-0 cbranch-no" title="branch not covered" >: GENERIC,</span> said, name, ctx);
+}
+&nbsp;
+module.exports = { buildLocalReply, normalize };
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-11-26T00:55:04.325Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

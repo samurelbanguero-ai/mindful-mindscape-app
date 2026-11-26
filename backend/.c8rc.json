@@ -1,0 +1,32 @@
+{
+  "all": true,
+  "src": [
+    "."
+  ],
+  "include": [
+    "shared/**",
+    "validators/**",
+    "utils/**",
+    "dto/**",
+    "exceptions/**",
+    "middlewares/rate-limit.middleware.js",
+    "integrations/claude/local-fallback.js"
+  ],
+  "exclude": [
+    "tests/**",
+    "node_modules/**",
+    "coverage/**",
+    "tests/support/**"
+  ],
+  "reporter": [
+    "text",
+    "html",
+    "lcov",
+    "json-summary"
+  ],
+  "report-dir": "coverage",
+  "check-coverage": true,
+  "lines": 85,
+  "branches": 75,
+  "functions": 60
+}

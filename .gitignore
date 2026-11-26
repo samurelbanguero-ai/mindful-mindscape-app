@@ -57,6 +57,7 @@ frontend/.vite/
 # Coverage
 # ==========================
 coverage/
+!backend/coverage/
 .nyc_output/
 htmlcov/
 .coverage

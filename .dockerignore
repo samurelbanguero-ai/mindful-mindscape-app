@@ -11,3 +11,4 @@ docs
 frontend/dist
 frontend/.output
 frontend/.vite
+backend/coverage
